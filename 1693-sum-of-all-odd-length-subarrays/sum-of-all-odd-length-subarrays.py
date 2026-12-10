@@ -1,10 +1,14 @@
 class Solution:
-    def sumOddLengthSubarrays(self, arr: List[int]) -> int:
-        n=len(arr)
+    def sumOddLengthSubarrays(self, nums: list[int]) -> int:
+        n=len(nums) 
+        left=0 
         suum=0
-        for i in range(n):
-            for j in range(1,n-i+1,2):
-                x=sum(arr[i:i+j])
-                suum+=x
+        while left<n:
+            right=left
+            while right<n:
+                ans=nums[left:right+1] 
+                if len(ans)%2!=0:
+                    suum+=sum(ans)
+                right+=1 
+            left+=1
         return suum
-                                                                                                                                                                                                           
